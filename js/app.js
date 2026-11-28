@@ -1,9 +1,9 @@
 const servicos = [
-  { nome: "Corte Social", preco: 25, duracao: 30, categoria: "cabelo", imagem: "imagens/corte-social.png" },
+  { nome: "Corte Social", preco: 25, duracao: 30, categoria: "cabelo", imagem: "imagens/social.png" },
   { nome: "Degradê", preco: 35, duracao: 40, categoria: "cabelo", imagem: "imagens/degrade.png" },
   { nome: "Americano", preco: 35, duracao: 30, categoria: "cabelo", imagem: "imagens/americano.png" },
   { nome: "Mullet", preco: 35, duracao: 30, categoria: "cabelo", imagem: "imagens/mullet.png" },
-  { nome: "Corte Infantil", preco: 35, duracao: 30, categoria: "cabelo", imagem: "imagens/corte-infantil.png" },
+  { nome: "Corte Infantil", preco: 35, duracao: 30, categoria: "cabelo", imagem: "imagens/infantil.png" },
   { nome: "Barba Completa", preco: 30, duracao: 25, categoria: "barba", imagem: "imagens/barba-completa.png" },
   { nome: "Barba com Toalha Quente", preco: 40, duracao: 35, categoria: "barba", imagem: "imagens/barba-toalha-quente.png" },
   { nome: "Corte + Barba", preco: 65, duracao: 55, categoria: "combo", imagem: "imagens/corte-barba.png" },
