@@ -1,16 +1,16 @@
 const servicos = [
-  { nome: "Corte Social", preco: 25, duracao: 30, categoria: "cabelo", imagem: "imagens/corte-social.jpg" },
-  { nome: "Degradê", preco: 35, duracao: 40, categoria: "cabelo", imagem: "imagens/degrade.jpg" },
-  { nome: "Americano", preco: 35, duracao: 30, categoria: "cabelo", imagem: "imagens/americano.jpg" },
-  { nome: "Mullet", preco: 35, duracao: 30, categoria: "cabelo", imagem: "imagens/mullet.jpg" },
-  { nome: "Corte Infantil", preco: 35, duracao: 30, categoria: "cabelo", imagem: "imagens/corte-infantil.jpg" },
-  { nome: "Barba Completa", preco: 30, duracao: 25, categoria: "barba", imagem: "imagens/barba-completa.jpg" },
-  { nome: "Barba com Toalha Quente", preco: 40, duracao: 35, categoria: "barba", imagem: "imagens/barba-toalha-quente.jpg" },
-  { nome: "Corte + Barba", preco: 65, duracao: 55, categoria: "combo", imagem: "imagens/corte-barba.jpg" },
-  { nome: "Corte + Barba + Sobrancelha", preco: 75, duracao: 65, categoria: "combo", imagem: "imagens/corte-barba-sobrancelha.jpg" },
-  { nome: "Sobrancelha", preco: 15, duracao: 10, categoria: "extras", imagem: "imagens/sobrancelha.jpg" },
-  { nome: "Pigmentação", preco: 35, duracao: 40, categoria: "extras", imagem: "imagens/pigmentacao.jpg" },
-  { nome: "Hidratação", preco: 25, duracao: 20, categoria: "extras", imagem: "imagens/hidratacao.jpg" }
+  { nome: "Corte Social", preco: 25, duracao: 30, categoria: "cabelo", imagem: "imagens/corte-social.png" },
+  { nome: "Degradê", preco: 35, duracao: 40, categoria: "cabelo", imagem: "imagens/degrade.png" },
+  { nome: "Americano", preco: 35, duracao: 30, categoria: "cabelo", imagem: "imagens/americano.png" },
+  { nome: "Mullet", preco: 35, duracao: 30, categoria: "cabelo", imagem: "imagens/mullet.png" },
+  { nome: "Corte Infantil", preco: 35, duracao: 30, categoria: "cabelo", imagem: "imagens/corte-infantil.png" },
+  { nome: "Barba Completa", preco: 30, duracao: 25, categoria: "barba", imagem: "imagens/barba-completa.png" },
+  { nome: "Barba com Toalha Quente", preco: 40, duracao: 35, categoria: "barba", imagem: "imagens/barba-toalha-quente.png" },
+  { nome: "Corte + Barba", preco: 65, duracao: 55, categoria: "combo", imagem: "imagens/corte-barba.png" },
+  { nome: "Corte + Barba + Sobrancelha", preco: 75, duracao: 65, categoria: "combo", imagem: "imagens/corte-barba-sobrancelha.png" },
+  { nome: "Sobrancelha", preco: 15, duracao: 10, categoria: "extras", imagem: "imagens/sobrancelha.png" },
+  { nome: "Pigmentação", preco: 35, duracao: 40, categoria: "extras", imagem: "imagens/pigmentacao.png" },
+  { nome: "Hidratação", preco: 25, duracao: 20, categoria: "extras", imagem: "imagens/hidratacao.png" }
 ];
 
 const horarios = [
