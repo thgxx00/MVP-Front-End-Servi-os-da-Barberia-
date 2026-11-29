@@ -1,335 +1,307 @@
-const servicos = [
-  { nome: "Corte Social", preco: 25, duracao: 30, categoria: "cabelo", imagem: "imagens/corte-social.png" },
-  { nome: "Degradê", preco: 35, duracao: 40, categoria: "cabelo", imagem: "imagens/degrade.png" },
-  { nome: "Americano", preco: 35, duracao: 30, categoria: "cabelo", imagem: "imagens/americano.png" },
-  { nome: "Mullet", preco: 35, duracao: 30, categoria: "cabelo", imagem: "imagens/mullet.png" },
-  { nome: "Corte Infantil", preco: 35, duracao: 30, categoria: "cabelo", imagem: "imagens/infantil.png" },
-  { nome: "Barba Completa", preco: 30, duracao: 25, categoria: "barba", imagem: "imagens/barba-completa.png" },
-  { nome: "Barba com Toalha Quente", preco: 40, duracao: 35, categoria: "barba", imagem: "imagens/barba-toalha-quente.png" },
-  { nome: "Corte + Barba", preco: 65, duracao: 55, categoria: "combo", imagem: "imagens/corte-barba.png" },
-  { nome: "Corte + Barba + Sobrancelha", preco: 75, duracao: 65, categoria: "combo", imagem: "imagens/corte-barba-sobrancelha.png" },
-  { nome: "Sobrancelha", preco: 15, duracao: 10, categoria: "extras", imagem: "imagens/sobrancelha.png" },
-  { nome: "Pigmentação", preco: 35, duracao: 40, categoria: "extras", imagem: "imagens/pigmentacao.png" },
-  { nome: "Hidratação", preco: 25, duracao: 20, categoria: "extras", imagem: "imagens/hidratacao.png" }
-];
-
-const horarios = [
-  "09:00", "10:00", "11:00", "13:00",
-  "14:00", "15:00", "16:00", "17:00", "18:00"
-];
-
-// Serviços escolhidos (guardados no navegador)
-let escolhidos = [];
-try {
-  escolhidos = JSON.parse(localStorage.getItem("escolhidos")) || [];
-} catch (e) {
-  escolhidos = [];
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: black-division, electro-black, Arial, sans-serif;
+  background-color: #1a1a1a;
+  color: #eee;
+}
+header {
+  background-color: #0e0e0e;
+  color: #d4a437;
+  text-align: center;
+  padding: 25px;
+  border-bottom: 4px solid #b71c1c;
+}
+header p {
+  color: #ccc;
+  margin: 5px 0 0;
+}
+main {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 15px;
+}
+h2 {
+  text-align: center;
+  color: #d4a437;
 }
 
-function formatarPreco(valor) {
-  return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+/* Abas */
+.abas {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px;
+  background: #141414;
+}
+.aba-btn {
+  padding: 10px 22px;
+  background: transparent;
+  color: #ccc;
+  border: 1px solid #444;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  font-family: inherit;
+}
+.aba-btn:hover {
+  border-color: #d4a437;
+}
+.aba-btn.ativo {
+  background: #d4a437;
+  color: #1a1a1a;
+  border-color: #d4a437;
+  font-weight: bold;
+}
+.contador {
+  display: inline-block;
+  min-width: 22px;
+  padding: 1px 6px;
+  margin-left: 6px;
+  background: #b71c1c;
+  color: white;
+  border-radius: 11px;
+  font-size: 13px;
+}
+.escondida {
+  display: none;
 }
 
-function salvar() {
-  try {
-    localStorage.setItem("escolhidos", JSON.stringify(escolhidos));
-  } catch (e) { /* sem armazenamento, segue normal */ }
+/* Filtros */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+.filtro {
+  padding: 8px 16px;
+  background: transparent;
+  color: #d4a437;
+  border: 1px solid #d4a437;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.filtro:hover,
+.filtro.ativo {
+  background: #d4a437;
+  color: #1a1a1a;
 }
 
-// Cria um card reutilizável para cada serviço
-function criarCard(servico) {
-  const card = document.createElement("article");
-  card.className = "card";
-
-  // Foto do serviço (se o arquivo não existir, mostra um quadro com tesoura)
-  const imagem = document.createElement("img");
-  imagem.src = servico.imagem;
-  imagem.alt = servico.nome;
-  imagem.addEventListener("error", function () {
-    const semFoto = document.createElement("div");
-    semFoto.className = "sem-foto";
-    semFoto.textContent = "✂";
-    imagem.replaceWith(semFoto);
-  });
-
-  const nome = document.createElement("h3");
-  nome.textContent = servico.nome;
-
-  const duracao = document.createElement("p");
-  duracao.className = "duracao";
-  duracao.textContent = "⏱ " + servico.duracao + " min";
-
-  const preco = document.createElement("p");
-  preco.className = "preco";
-  preco.textContent = formatarPreco(servico.preco);
-
-  const botao = document.createElement("button");
-  botao.type = "button";
-  botao.textContent = "Adicionar";
-  botao.addEventListener("click", function () {
-    escolhidos.push(servico);
-    salvar();
-    atualizarAgendamento();
-  });
-
-  card.append(imagem, nome, duracao, preco, botao);
-  return card;
+/* Cards */
+#lista-servicos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+.card {
+  background: #262626;
+  border: 1px solid #3a3a3a;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #d4a437;
+}
+.card img,
+.sem-foto {
+  width: 100%;
+  height: 160px;
+  border-radius: 8px;
+}
+.card img {
+  object-fit: cover;
+}
+.sem-foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1a1a;
+  border: 1px dashed #444;
+  color: #d4a437;
+  font-size: 48px;
+}
+.card h3 {
+  margin: 12px 0 6px;
+}
+.duracao {
+  color: #aaa;
+  margin: 0;
+}
+.preco {
+  color: #d4a437;
+  font-size: 22px;
+  font-weight: bold;
+}
+.card button {
+  padding: 10px 15px;
+  background: #b71c1c;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.card button:hover {
+  background: #8e1515;
 }
 
-// Exibe os cards, filtrando por categoria
-function mostrarServicos(categoria) {
-  const lista = document.getElementById("lista-servicos");
-  lista.innerHTML = "";
-
-  servicos
-    .filter(function (s) {
-      return categoria === "todos" || s.categoria === categoria;
-    })
-    .forEach(function (s) {
-      lista.appendChild(criarCard(s));
-    });
+/* Agendamento (formulário) */
+.agendamento {
+  max-width: 500px;
+  margin: 50px auto 0;
+  background: #262626;
+  border-radius: 10px;
+  padding: 20px;
+}
+#lista-escolhidos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#lista-escolhidos li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #3a3a3a;
+}
+.remover {
+  background: none;
+  border: none;
+  color: #e57373;
+  font-size: 18px;
+  cursor: pointer;
+}
+.resumo {
+  font-weight: bold;
+  color: #d4a437;
+}
+form label {
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 4px;
+}
+form input,
+form select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #444;
+  background: #1a1a1a;
+  color: #eee;
+  font-family: inherit;
+}
+.confirmar {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background: #d4a437;
+  color: #1a1a1a;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.confirmar:hover {
+  background: #b88a24;
+}
+.mensagem {
+  margin-top: 15px;
+  text-align: center;
+}
+.mensagem.sucesso {
+  color: #81c784;
+}
+.mensagem.erro {
+  color: #e57373;
 }
 
-// Atualiza a lista de escolhidos, o total e o tempo
-function atualizarAgendamento() {
-  const ul = document.getElementById("lista-escolhidos");
-  const resumo = document.getElementById("resumo");
-  ul.innerHTML = "";
-
-  if (escolhidos.length === 0) {
-    resumo.textContent = "Nenhum serviço escolhido ainda.";
-    return;
-  }
-
-  escolhidos.forEach(function (s, indice) {
-    const li = document.createElement("li");
-
-    const texto = document.createElement("span");
-    texto.textContent = s.nome + " — " + formatarPreco(s.preco);
-
-    const remover = document.createElement("button");
-    remover.type = "button";
-    remover.className = "remover";
-    remover.textContent = "✕";
-    remover.setAttribute("aria-label", "Remover " + s.nome);
-    remover.addEventListener("click", function () {
-      escolhidos.splice(indice, 1);
-      salvar();
-      atualizarAgendamento();
-    });
-
-    li.append(texto, remover);
-    ul.appendChild(li);
-  });
-
-  const total = escolhidos.reduce(function (soma, s) { return soma + s.preco; }, 0);
-  const minutos = escolhidos.reduce(function (soma, s) { return soma + s.duracao; }, 0);
-  resumo.textContent = "Total: " + formatarPreco(total) + " • Duração: " + minutos + " min";
+/* Forma de pagamento */
+.pagamento {
+  margin: 18px 0 0;
+  padding: 10px 14px 14px;
+  border: 1px solid #444;
+  border-radius: 8px;
+}
+.pagamento legend {
+  padding: 0 8px;
+  color: #d4a437;
+}
+.opcao-pagamento {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 0;
+  padding: 10px;
+  background: #1a1a1a;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.opcao-pagamento:hover,
+.opcao-pagamento:has(input:checked) {
+  border-color: #d4a437;
+}
+.opcao-pagamento input {
+  width: auto;
+  accent-color: #d4a437;
 }
 
-// Filtros por categoria
-document.querySelectorAll(".filtro").forEach(function (botao) {
-  botao.addEventListener("click", function () {
-    document.querySelector(".filtro.ativo").classList.remove("ativo");
-    botao.classList.add("ativo");
-    mostrarServicos(botao.dataset.categoria);
-  });
-});
-
-// Agendamentos confirmados (guardados no navegador)
-let agendamentos = [];
-try {
-  agendamentos = JSON.parse(localStorage.getItem("agendamentos")) || [];
-} catch (e) {
-  agendamentos = [];
+/* Lista de agendamentos confirmados */
+#lista-agendamentos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+.agendamento-card {
+  background: #262626;
+  border: 1px solid #3a3a3a;
+  border-left: 5px solid #d4a437;
+  border-radius: 10px;
+  padding: 15px;
+}
+.agendamento-card h3 {
+  margin-top: 0;
+  color: #d4a437;
+  text-transform: capitalize;
+}
+.agendamento-card p {
+  margin: 6px 0;
+}
+.cancelar {
+  margin-top: 10px;
+  padding: 8px 14px;
+  background: transparent;
+  color: #e57373;
+  border: 1px solid #e57373;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.cancelar:hover {
+  background: #b71c1c;
+  color: white;
+}
+.vazio {
+  text-align: center;
+  color: #aaa;
+  margin-top: 25px;
 }
 
-function salvarAgendamentos() {
-  try {
-    localStorage.setItem("agendamentos", JSON.stringify(agendamentos));
-  } catch (e) { /* sem armazenamento, segue normal */ }
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #0e0e0e;
+  color: #aaa;
 }
-
-// Preenche os horários, marcando como ocupados os que já foram reservados
-// para o barbeiro e a data escolhidos
-const selectHorario = document.getElementById("horario");
-
-function atualizarHorarios() {
-  const barbeiro = document.getElementById("barbeiro").value;
-  const data = document.getElementById("data").value;
-  const atual = selectHorario.value;
-
-  selectHorario.innerHTML = '<option value="">Escolha...</option>';
-
-  horarios.forEach(function (h) {
-    const ocupado = agendamentos.some(function (a) {
-      return a.barbeiro === barbeiro && a.data === data && a.horario === h;
-    });
-
-    const opcao = document.createElement("option");
-    opcao.value = h;
-    opcao.textContent = ocupado ? h + " (ocupado)" : h;
-    opcao.disabled = ocupado;
-    if (h === atual && !ocupado) {
-      opcao.selected = true;
-    }
-    selectHorario.appendChild(opcao);
-  });
-}
-
-// Não permite escolher datas passadas (usa a data local, não a UTC)
-const campoData = document.getElementById("data");
-const hoje = new Date();
-campoData.min =
-  hoje.getFullYear() + "-" +
-  String(hoje.getMonth() + 1).padStart(2, "0") + "-" +
-  String(hoje.getDate()).padStart(2, "0");
-
-// Confirmação do agendamento
-document.getElementById("form-agendamento").addEventListener("submit", function (evento) {
-  evento.preventDefault();
-  const mensagem = document.getElementById("mensagem");
-
-  if (escolhidos.length === 0) {
-    mensagem.className = "mensagem erro";
-    mensagem.textContent = "Escolha pelo menos um serviço antes de confirmar.";
-    return;
-  }
-
-  const dia = new Date(campoData.value + "T00:00:00");
-  if (dia.getDay() === 0) {
-    mensagem.className = "mensagem erro";
-    mensagem.textContent = "Não abrimos aos domingos. Escolha outra data.";
-    return;
-  }
-
-  const nome = document.getElementById("nome").value;
-  const barbeiro = document.getElementById("barbeiro").value;
-  const horario = selectHorario.value;
-  const pagamento = document.querySelector('input[name="pagamento"]:checked').value;
-  const total = escolhidos.reduce(function (soma, s) { return soma + s.preco; }, 0);
-  const minutos = escolhidos.reduce(function (soma, s) { return soma + s.duracao; }, 0);
-
-  // Evita dois clientes com o mesmo barbeiro, data e horário
-  const ocupado = agendamentos.some(function (a) {
-    return a.barbeiro === barbeiro && a.data === campoData.value && a.horario === horario;
-  });
-  if (ocupado) {
-    mensagem.className = "mensagem erro";
-    mensagem.textContent = "Esse horário já está ocupado para " + barbeiro + ". Escolha outro.";
-    atualizarHorarios();
-    return;
-  }
-
-  agendamentos.push({
-    id: Date.now(),
-    nome: nome,
-    barbeiro: barbeiro,
-    data: campoData.value,
-    horario: horario,
-    pagamento: pagamento,
-    servicos: escolhidos.map(function (s) { return s.nome; }),
-    total: total,
-    minutos: minutos
-  });
-  salvarAgendamentos();
-
-  mensagem.className = "mensagem";
-  mensagem.textContent = "";
-
-  const aviso = document.getElementById("aviso");
-  aviso.className = "mensagem sucesso";
-  aviso.textContent = "Agendamento de " + nome + " confirmado com sucesso!";
-
-  escolhidos = [];
-  salvar();
-  atualizarAgendamento();
-  this.reset();
-  atualizarHorarios();
-  mostrarAgendamentos();
-  mostrarAba("agendamentos");
-});
-
-// Linha "Rótulo: valor" usada nos cards de agendamento
-function criarLinha(rotulo, valor) {
-  const p = document.createElement("p");
-  const strong = document.createElement("strong");
-  strong.textContent = rotulo + ": ";
-  p.append(strong, valor);
-  return p;
-}
-
-// Mostra a aba "Meus Agendamentos" com todos os agendamentos confirmados
-function mostrarAgendamentos() {
-  const lista = document.getElementById("lista-agendamentos");
-  lista.innerHTML = "";
-
-  document.getElementById("contador").textContent = agendamentos.length;
-  document.getElementById("sem-agendamentos").hidden = agendamentos.length > 0;
-
-  agendamentos
-    .slice()
-    .sort(function (a, b) {
-      return (a.data + a.horario).localeCompare(b.data + b.horario);
-    })
-    .forEach(function (a) {
-      const card = document.createElement("article");
-      card.className = "agendamento-card";
-
-      const dataTexto = new Date(a.data + "T00:00:00").toLocaleDateString("pt-BR", {
-        weekday: "long", day: "2-digit", month: "long", year: "numeric"
-      });
-
-      const titulo = document.createElement("h3");
-      titulo.textContent = "💈 " + dataTexto + " às " + a.horario;
-
-      const cancelar = document.createElement("button");
-      cancelar.type = "button";
-      cancelar.className = "cancelar";
-      cancelar.textContent = "Cancelar agendamento";
-      cancelar.addEventListener("click", function () {
-        agendamentos = agendamentos.filter(function (x) { return x.id !== a.id; });
-        salvarAgendamentos();
-        document.getElementById("aviso").textContent = "";
-        mostrarAgendamentos();
-        atualizarHorarios();
-      });
-
-      card.append(
-        titulo,
-        criarLinha("Cliente", a.nome),
-        criarLinha("Barbeiro", a.barbeiro),
-        criarLinha("Serviços", a.servicos.join(", ")),
-        criarLinha("Duração", a.minutos + " min"),
-        criarLinha("Pagamento", a.pagamento || "Não informado"),
-        criarLinha("Total", formatarPreco(a.total)),
-        cancelar
-      );
-      lista.appendChild(card);
-    });
-}
-
-// Troca entre as abas
-function mostrarAba(nome) {
-  document.querySelectorAll(".aba").forEach(function (aba) {
-    aba.classList.toggle("escondida", aba.id !== "aba-" + nome);
-  });
-  document.querySelectorAll(".aba-btn").forEach(function (botao) {
-    botao.classList.toggle("ativo", botao.dataset.aba === nome);
-  });
-}
-
-document.querySelectorAll(".aba-btn").forEach(function (botao) {
-  botao.addEventListener("click", function () {
-    mostrarAba(botao.dataset.aba);
-  });
-});
-
-// Atualiza os horários ocupados quando muda o barbeiro ou a data
-document.getElementById("barbeiro").addEventListener("change", atualizarHorarios);
-campoData.addEventListener("change", atualizarHorarios);
-
-mostrarServicos("todos");
-atualizarAgendamento();
-atualizarHorarios();
-mostrarAgendamentos();
