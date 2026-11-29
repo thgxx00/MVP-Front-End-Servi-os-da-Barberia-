@@ -91,7 +91,6 @@ h2 {
   color: #1a1a1a;
 }
 
-/* Cards */
 #lista-servicos {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
