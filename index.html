@@ -4,33 +4,60 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ThgBarber</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./css/style.css">
 </head>
+
 <body>
+
   <header>
     <h1>✂ ThgBarber</h1>
     <p>Barbearia - Vem ficar na régua</p>
   </header>
 
   <nav class="abas">
-    <button type="button" class="aba-btn ativo" data-aba="servicos">Serviços</button>
-    <button type="button" class="aba-btn" data-aba="agendamentos">
-      Meus Agendamentos <span id="contador" class="contador">0</span>
+    <button
+      type="button"
+      class="aba-btn ativo"
+      data-aba="servicos">
+      Serviços
+    </button>
+
+    <button
+      type="button"
+      class="aba-btn"
+      data-aba="agendamentos">
+      Meus Agendamentos
+      <span id="contador" class="contador">0</span>
     </button>
   </nav>
 
   <main>
-    <!-- ABA 1: serviços + formulário -->
+
     <div id="aba-servicos" class="aba">
+
       <section class="catalogo">
         <h2>Nossos Serviços</h2>
 
         <div id="filtros" class="filtros">
-          <button type="button" class="filtro ativo" data-categoria="todos">Todos</button>
-          <button type="button" class="filtro" data-categoria="cabelo">Cabelo</button>
-          <button type="button" class="filtro" data-categoria="barba">Barba</button>
-          <button type="button" class="filtro" data-categoria="combo">Combos</button>
-          <button type="button" class="filtro" data-categoria="extras">Extras</button>
+          <button type="button" class="filtro ativo" data-categoria="todos">
+            Todos
+          </button>
+
+          <button type="button" class="filtro" data-categoria="cabelo">
+            Cabelo
+          </button>
+
+          <button type="button" class="filtro" data-categoria="barba">
+            Barba
+          </button>
+
+          <button type="button" class="filtro" data-categoria="combo">
+            Combos
+          </button>
+
+          <button type="button" class="filtro" data-categoria="extras">
+            Extras
+          </button>
         </div>
 
         <div id="lista-servicos"></div>
@@ -40,9 +67,11 @@
         <h2>Seu Agendamento</h2>
 
         <ul id="lista-escolhidos"></ul>
+
         <p id="resumo" class="resumo"></p>
 
         <form id="form-agendamento">
+
           <label for="nome">Seu nome</label>
           <input type="text" id="nome" required>
 
@@ -63,6 +92,7 @@
             <option value="">Escolha...</option>
           </select>
 
+          <!-- FORMA DE PAGAMENTO -->
           <fieldset class="pagamento">
             <legend>Forma de pagamento</legend>
 
@@ -70,42 +100,59 @@
               <input type="radio" name="pagamento" value="Pix" required>
               <span>📱 Pix</span>
             </label>
+
             <label class="opcao-pagamento">
               <input type="radio" name="pagamento" value="Cartão de crédito">
               <span>💳 Cartão de crédito</span>
             </label>
+
             <label class="opcao-pagamento">
               <input type="radio" name="pagamento" value="Cartão de débito">
               <span>💳 Cartão de débito</span>
             </label>
+
             <label class="opcao-pagamento">
               <input type="radio" name="pagamento" value="Dinheiro">
               <span>💵 Dinheiro (na barbearia)</span>
             </label>
+
           </fieldset>
 
-          <button type="submit" class="confirmar">Confirmar agendamento</button>
+          <button type="submit" class="confirmar">
+            Confirmar agendamento
+          </button>
+
         </form>
 
         <p id="mensagem" class="mensagem"></p>
       </section>
+
     </div>
 
-    <!-- ABA 2: agendamentos confirmados -->
     <section id="aba-agendamentos" class="aba escondida">
+
       <h2>Meus Agendamentos</h2>
+
       <p id="aviso" class="mensagem"></p>
+
       <p id="sem-agendamentos" class="vazio">
-        Você ainda não tem agendamentos. Escolha um serviço na aba "Serviços".
+        Você ainda não tem agendamentos.
+        Escolha um serviço na aba "Serviços".
       </p>
+
       <div id="lista-agendamentos"></div>
+
     </section>
+
   </main>
 
   <footer>
-    <p>ThgBarber &copy; 2026 &bull; Seg a Sáb, 9h às 19h</p>
+    <p>
+      ThgBarber &copy; 2026 &bull; Seg a Sáb, 9h às 19h
+    </p>
   </footer>
+  
+  <script src="./js/script.js"></script>
 
-  <script src="script.js"></script>
 </body>
 </html>
